@@ -1,0 +1,74 @@
+<?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+    // include "../Includes/header.php";
+    require "db.php";
+
+// =======================================
+// FORM VERWERKING (STUREN NAAR DATABASE)
+// =======================================
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $itemID = $_POST['itemid'] ?? '';
+    $studentID = $_POST['studentid'] ?? '';
+    $returnby = $_POST['returnby'] ?? '';
+    
+    if ($itemID && $studentID && $returnby) {
+echo "test 1";
+    try {
+        $pdo->beginTransaction();       // zorgt ervoor dat alle queries volledig moeten ingevuld zijn
+echo "test 2";
+        $sql = "
+            INSERT INTO history (student_id, item_id, datetime_returnby)
+            VALUES (:studentID, :itemID, :returnby)
+        ";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':itemID' => $itemID,
+            ':studentID' => $studentID,
+            ':returnby' => $returnby,
+        ]);
+    
+        $pdo->commit();
+        $melding = "Lening opgeschreven!";
+        header('Location: borrow.php');
+    echo "test 3";
+    } catch(Exception $e) {
+        $pdo->RollBack();
+        $melding = "Lening mislukt: " . $e->getMessage();
+        echo $melding;
+    }
+}
+}
+// ============================
+// FORM VERWERKING EINDE
+// ============================
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenen</title>
+    
+</head>
+
+<br><br><br><br>
+    <h2 style="left: 30px; margin-left: 80px;"> Item lenen </h2>
+
+<form method="POST" action="borrow.php">
+    <div>
+        <input type="number" id="itemid" name="itemid" placeholder="Item ID" required>
+        <input type="number" id="studentid" name="studentid" placeholder="Student nummer" required>
+        <p>Return by</p> 
+        <input type="datetime-local" id="returnby" name="returnby" required>
+        <button type="submit" style="margin: 20px;" id="VerzendBtn">Verzenden</button>
+    </div>
+</form>
+
+</body>
+</html>
+
+
