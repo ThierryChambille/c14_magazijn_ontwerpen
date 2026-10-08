@@ -5,6 +5,24 @@ error_reporting(E_ALL);
     // include "../Includes/header.php";
     require "db.php";
 
+
+$stmt2 = $pdo->prepare(
+    "SELECT i.id, i.item_name
+FROM Item_id AS i
+LEFT JOIN (
+    SELECT item_id, MAX(id) AS latest_id
+    FROM history
+    GROUP BY item_id
+) AS latest ON latest.item_id = i.id
+LEFT JOIN history AS h
+    ON h.id = latest.latest_id
+WHERE latest.latest_id IS NULL
+   OR h.datetime_return IS NOT NULL");
+
+    
+$stmt2->execute();
+$skillArray = $stmt2->fetchAll(PDO::FETCH_ASSOC); // alle rijen ophalen
+    
 // =======================================
 // FORM VERWERKING (STUREN NAAR DATABASE)
 // =======================================
@@ -14,10 +32,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $returnby = $_POST['returnby'] ?? '';
     
     if ($itemID && $studentID && $returnby) {
-echo "test 1";
+// echo "test 1";
     try {
         $pdo->beginTransaction();       // zorgt ervoor dat alle queries volledig moeten ingevuld zijn
-echo "test 2";
+// echo "test 2";
         $sql = "
             INSERT INTO history (student_id, item_id, datetime_returnby)
             VALUES (:studentID, :itemID, :returnby)
@@ -32,7 +50,7 @@ echo "test 2";
         $pdo->commit();
         $melding = "Lening opgeschreven!";
         header('Location: borrow.php');
-    echo "test 3";
+    // echo "test 3";
     } catch(Exception $e) {
         $pdo->RollBack();
         $melding = "Lening mislukt: " . $e->getMessage();
@@ -60,15 +78,19 @@ echo "test 2";
 
 <form method="POST" action="borrow.php">
     <div>
-        <input type="number" id="itemid" name="itemid" placeholder="Item ID" required>
+        <select name="itemid" id="select_style">
+            <?php foreach ($skillArray as $skillCounter): ?>
+            <option value="<?php echo $skillCounter['id']; ?>">
+                <?php echo $skillCounter['item_name']; ?>
+            </option>
+            <?php endforeach; ?>
+        </select>    
+    
         <input type="number" id="studentid" name="studentid" placeholder="Student nummer" required>
         <p>Return by</p> 
         <input type="datetime-local" id="returnby" name="returnby" required>
         <button type="submit" style="margin: 20px;" id="VerzendBtn">Verzenden</button>
     </div>
 </form>
-
 </body>
 </html>
-
-

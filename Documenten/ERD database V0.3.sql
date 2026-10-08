@@ -1,6 +1,6 @@
 CREATE TABLE `Item_id`(
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `item_name` BIGINT NOT NULL,
+    `item_name` VARCHAR(255) NOT NULL,
     `item_group` VARCHAR(255) NULL,
     `Item_status` BIGINT NOT NULL,
     `location` BIGINT NOT NULL,
