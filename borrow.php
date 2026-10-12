@@ -8,16 +8,16 @@ error_reporting(E_ALL);
 
 $stmt2 = $pdo->prepare(
     "SELECT i.id, i.item_name
-FROM Item_id AS i
-LEFT JOIN (
-    SELECT item_id, MAX(id) AS latest_id
-    FROM history
-    GROUP BY item_id
-) AS latest ON latest.item_id = i.id
-LEFT JOIN history AS h
+    FROM Item_id AS i
+    LEFT JOIN (
+        SELECT item_id, MAX(id) AS latest_id
+        FROM history
+        GROUP BY item_id
+    ) AS latest ON latest.item_id = i.id
+    LEFT JOIN history AS h
     ON h.id = latest.latest_id
-WHERE latest.latest_id IS NULL
-   OR h.datetime_return IS NOT NULL");
+    WHERE latest.latest_id IS NULL
+    OR h.datetime_return IS NOT NULL");
 
     
 $stmt2->execute();
@@ -32,10 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $returnby = $_POST['returnby'] ?? '';
     
     if ($itemID && $studentID && $returnby) {
-// echo "test 1";
     try {
         $pdo->beginTransaction();       // zorgt ervoor dat alle queries volledig moeten ingevuld zijn
-// echo "test 2";
         $sql = "
             INSERT INTO history (student_id, item_id, datetime_returnby)
             VALUES (:studentID, :itemID, :returnby)
@@ -84,8 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php echo $skillCounter['item_name']; ?>
             </option>
             <?php endforeach; ?>
-        </select>    
-    
+        </select>
         <input type="number" id="studentid" name="studentid" placeholder="Student nummer" required>
         <p>Return by</p> 
         <input type="datetime-local" id="returnby" name="returnby" required>

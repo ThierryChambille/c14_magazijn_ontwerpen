@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $return_condition = $_POST['return_condition'] ?? '';
     $id = $_POST['id'] ?? '';
     
-    if ($datetime_return && $return_condition && $id)
+    if ($datetime_return && $id)
         //  AND ($return_condition > $datetime_loan)
          {
     try {
@@ -87,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p>Retour datum</p> 
         <input type="datetime-local" id="return" name="datetime_return" required>
         <input type="text" id="return_condition" name="return_condition" placeholder="Retour conditie">
-        <!-- <input type="hidden" id="id" name="id" required> -->
         <button type="submit" style="margin: 20px;" id="VerzendBtn">Verzenden</button>
     </div>
 </form>
