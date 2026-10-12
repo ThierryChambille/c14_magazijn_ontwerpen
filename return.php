@@ -8,15 +8,15 @@ error_reporting(E_ALL);
 
 $stmt2 = $pdo->prepare(
     "SELECT h.id, h.item_id, h.datetime_return, i.item_name, h.student_id
-FROM history AS h
-JOIN (
-    SELECT item_id, MAX(id) AS id
-    FROM history
-    GROUP BY item_id
-) AS s ON s.id = h.id
-JOIN item_id AS i
+    FROM history AS h
+    JOIN (
+        SELECT item_id, MAX(id) AS id
+        FROM history
+        GROUP BY item_id
+    ) AS s ON s.id = h.id
+    JOIN item_id AS i
     ON i.id = h.item_id
-WHERE h.datetime_return IS NULL");
+    WHERE h.datetime_return IS NULL");
 $stmt2->execute();
 $skillArray = $stmt2->fetchAll(PDO::FETCH_ASSOC); // alle rijen ophalen
 // haalt alle items op die nog niet teruggebracht zijn.
@@ -25,23 +25,24 @@ $skillArray = $stmt2->fetchAll(PDO::FETCH_ASSOC); // alle rijen ophalen
 // FORM VERWERKING (STUREN NAAR DATABASE)
 // =======================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $itemID = $_POST['itemid'] ?? '';
-    $return = $_POST['return'] ?? '';
+    $datetime_return = $_POST['datetime_return'] ?? '';
+    $return_condition = $_POST['return_condition'] ?? '';
+    $id = $_POST['id'] ?? '';
     
-    if ($itemID && $studentID && $returnby) {
-// echo "test 1";
+    if ($datetime_return && $return_condition && $id)
+        //  AND ($return_condition > $datetime_loan)
+         {
     try {
         $pdo->beginTransaction();       // zorgt ervoor dat alle queries volledig moeten ingevuld zijn
-// echo "test 2";
-        $sql = "
-            INSERT INTO history (, , )
-            VALUES (:, :, :)
-        ";
+        $sql = 
+            "UPDATE history
+            SET datetime_return = :datetime_return, return_condition = :return_condition
+            WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
-            ':itemID' => $itemID,
-            ':studentID' => $studentID,
-            ':return' => $return,
+            ':datetime_return' => $datetime_return,
+            ':return_condition' => $return_condition,
+            ':id' => $id
         ]);
     
         $pdo->commit();
@@ -75,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <form method="POST" action="return.php">
     <div>
-        <select name="skills" id="select_style">
+        <select name="id" id="select_style">
             <?php foreach ($skillArray as $skillCounter): ?>
             <option value="<?php echo $skillCounter['id']; ?>">
                 <?php echo 'Item: ' . $skillCounter['item_name'] . ' - studentnummer: ' . $skillCounter['student_id']; ?>
@@ -84,8 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </select>    
             <!-- OPTION FOR DESCRIPTION OF ITEM RETURN-->
         <p>Retour datum</p> 
-        <input type="datetime-local" id="return" name="return" required>
+        <input type="datetime-local" id="return" name="datetime_return" required>
         <input type="text" id="return_condition" name="return_condition" placeholder="Retour conditie">
+        <!-- <input type="hidden" id="id" name="id" required> -->
         <button type="submit" style="margin: 20px;" id="VerzendBtn">Verzenden</button>
     </div>
 </form>
