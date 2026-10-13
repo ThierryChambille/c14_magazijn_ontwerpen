@@ -16,7 +16,7 @@ $stmt2 = $pdo->prepare(
     ) AS s ON s.id = h.id
     JOIN item_id AS i
     ON i.id = h.item_id
-    WHERE h.datetime_return IS NULL");
+    WHERE h.datetime_return IS NULL;");
 $stmt2->execute();
 $skillArray = $stmt2->fetchAll(PDO::FETCH_ASSOC); // alle rijen ophalen
 // haalt alle items op die nog niet teruggebracht zijn.
