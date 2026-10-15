@@ -1,4 +1,14 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+    session_start();
+    if (empty($_SESSION['logged_in'])) {
+        header('Location: public/login/login.php');
+        exit;
+    }
+    // include "../Includes/header.php";
+    require "db.php";
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
@@ -67,8 +77,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lenen</title>
-    
+    <link rel="stylesheet" href="public/assets/css/login.css">
+    <?php include_once 'includes/head.php'?>
 </head>
+<?php include "includes/header.php"; ?>
+<body>
+    
 <body>
 
     <br><br><br><br>

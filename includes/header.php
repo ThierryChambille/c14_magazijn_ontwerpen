@@ -8,7 +8,12 @@
         <a href="../geschiedenis" class="headerItems headerText" id="historyPage">Geschiedenis</a>
     </nav>
 
-    <div>
-        <a class="headerItems headerText" id="loginPage">Login</a>
-    </div>
+    <div id="userDropdown">
+            <button class="dropbtn">Gebruikers</button>
+                <div class="dropdown-content">
+                    <a href="../registreren/registreren.php">Registratie</a>
+                    <a href="../login/login.php">Inloggen</a>
+                    <a href="../logout/logout.php">Uitloggen</a>
+                </div>
+        </div>
 </header>
