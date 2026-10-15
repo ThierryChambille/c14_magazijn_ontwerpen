@@ -1,0 +1,41 @@
+:root{
+    --black: #000000;
+    --white: #ffffff;
+
+    --vista-green: #004752;
+    --vista-green-hover: #00333b;
+
+    --vista-orange: #EC644A;
+    --vista-orange-hover: #9b3521;
+
+    --yellow: #FFFF33;
+
+    --border_radius: 8px;
+}
+
+/* LOGIN */
+body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.login_container {
+    display: flex;
+    width: 300px;
+    height: 200px;
+
+    background-color:var(--vista-green);
+    border-radius: var(--border_radius);
+
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10%;
+    padding: 10px;
+}
+
+.login_textcolor{
+    color: white;
+}
