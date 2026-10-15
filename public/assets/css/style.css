@@ -40,14 +40,28 @@ header{
     border-radius: var(--border_radius);
 }
 
+header nav{
+    display: inline-flex;
+}
+
 #logo{
     height: 5rem;
+    width: auto;
     justify-content: start;
+}
+
+#logoLink{
+    display: inline-block;
+    width: fit-content;
+    height: fit-content;
 }
 
 .headerText{
     background-color: var(--vista-orange);
+    color: var(--white);
     padding: 1rem;
+
+    text-decoration: none;
 
     justify-content: center;
 }
