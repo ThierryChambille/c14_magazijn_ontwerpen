@@ -1,11 +1,11 @@
 <header>
-    <a>
+    <a href="../uitlenen" id="logoLink">
         <img class="headerItems" id="logo" src="../assets/images/logo.png">
     </a>
 
     <nav>
-        <a class="headerItems headerText" id="rentPage">Uitlenen</a>
-        <a class="headerItems headerText" id="historyPage">Geschiedenis</a>
+        <a href="../uitlenen" class="headerItems headerText" id="rentPage">Uitlenen</a>
+        <a href="../geschiedenis" class="headerItems headerText" id="historyPage">Geschiedenis</a>
     </nav>
 
     <div>

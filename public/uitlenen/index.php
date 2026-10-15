@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uitlenen</title>
+    <link rel="stylesheet" href="../assets/css/rental.css">
     <?php
         include "../../includes/head.php";
     ?>
@@ -13,6 +14,50 @@
     <?php
         include "../../includes/header.php";
     ?>
+
+    <main>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+        <div class="loanBox">
+            <img class="loanImage" src="../assets/images/rental.png">
+            <h2 class="loanName">Kabel</h2>
+        </div>
+
+    </main>
     
 </body>
 </html>

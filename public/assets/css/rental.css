@@ -1,0 +1,34 @@
+main{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 20rem);
+    justify-content: space-evenly;
+    margin: 1rem;
+    gap: 1rem;
+}
+
+.loanBox{
+    background-color: var(--vista-green);
+    height: 20rem;
+    width: 20rem;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    
+    cursor: pointer;
+    transition: .3s;
+}
+
+.loanBox:hover{
+    background-color: var(--vista-green-hover);
+}
+
+.loanImage{
+    height: 15rem;
+}
+
+.loanName{
+    color: var(--white);
+}
