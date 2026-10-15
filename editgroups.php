@@ -1,30 +1,30 @@
 <?php
-require "db.php";
+    require "db.php";
 
-$id = $_GET['id'] ?? null;
-if (!$id) die("<br>&#10060; Geen ID opgegeven");
+    $id = $_GET['id'] ?? null;
+    if (!$id) die("<br>&#10060; Geen ID opgegeven");
 
-// Opslaan
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $sql = "UPDATE groups
-            SET `group` = :group, special_notes = :special_notes
-            WHERE id = :id";
+    // Opslaan
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $sql = "UPDATE groups
+                SET `group` = :group, special_notes = :special_notes
+                WHERE id = :id";
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':group' => $_POST['group'],
-        ':special_notes' => $_POST['special_notes'],
-        ':id' => $id
-    ]);
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':group' => $_POST['group'],
+            ':special_notes' => $_POST['special_notes'],
+            ':id' => $id
+        ]);
 
-    header("Location: grouplist.php");
-    exit;
-}
+        header("Location: grouplist.php");
+        exit;
+    }
 
-// Data ophalen
-$stmt2 = $pdo->prepare("SELECT * FROM groups WHERE id = :id");
-$stmt2->execute([':id' => $id]);
-$data = $stmt2->fetch();
+    // Data ophalen
+    $stmt2 = $pdo->prepare("SELECT * FROM groups WHERE id = :id");
+    $stmt2->execute([':id' => $id]);
+    $data = $stmt2->fetch();
 ?>
 <!DOCTYPE html>
 <html>
