@@ -57,19 +57,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
     <?php include_once '../../includes/header.php'?>
 
-    <div class="login_container">
-        <h1 class="login_textcolor">Login</h1>
-            <form action="login.php" method="POST">
-                <label for="user_username" class="login_textcolor">Username:</label>
-                <input type="text" id="user_username" name="username"><br><br>
-                <label for="user_password" class="login_textcolor">Password:</label>
-                <input type="password" id="user_password" name="user_password" required><br><br>
-                <input type="submit" value="login">
-                <?php if ($error !== ""): ?>
-                    <p role="alert"><?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?></p>
-                <?php endif; ?>
-
-            </form>
-    </div>
+    <main>
+        <div class="login_container">
+            <h1 id="login" class="login_textcolor loginItems">Login</h1>
+                <form action="login.php" method="POST">
+                    <label for="user_username" class="login_textcolor loginItems">Username:</label>
+                    <input type="text" id="user_username" class="loginInputs loginItems" name="username" required>
+                    <label for="user_password" class="login_textcolor loginItems">Password:</label>
+                    <input type="password" id="user_password" class="loginInputs loginItems" name="user_password" required>
+                    <input type="submit" id="loginButton" class="loginItems" value="login">
+                    <?php if ($error !== ""): ?>
+                        <p role="alert"><?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?></p>
+                    <?php endif; ?>
+                </form>
+        </div>
+    </main>
 </body>
 </html>

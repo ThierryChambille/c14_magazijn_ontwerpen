@@ -9,11 +9,11 @@
     </nav>
 
     <div id="userDropdown">
-            <button class="dropbtn">Gebruikers</button>
-                <div class="dropdown-content">
-                    <a href="../registreren/registreren.php">Registratie</a>
-                    <a href="../login/login.php">Inloggen</a>
-                    <a href="../logout/logout.php">Uitloggen</a>
-                </div>
-        </div>
+        <button class="dropbtn">Gebruikers</button>
+            <div class="dropdown-content">
+                <a href="../registreren">Registratie</a>
+                <a href="../login">Inloggen</a>
+                <a href="../logout">Uitloggen</a>
+            </div>
+    </div>
 </header>
