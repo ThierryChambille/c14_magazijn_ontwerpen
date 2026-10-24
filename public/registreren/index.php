@@ -49,23 +49,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registreren</title>
-    <link rel="stylesheet" href="../assets/css/header.css">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/registration.css">
+    <?php
+        include "../../includes/head.php";
+    ?>
 </head>
 <body>
-    <form method="POST" action="registreren.php" id="form_positioning">
-        <h4>Gebruikersnaam</h4>
-        <input type="username" id="username" name="username" placeholder="Gebruikersnaam" required>
-        <h4>E-mail</h4>
-        <input type="email" id="email" name="email" placeholder="Email adres" required>
-        <h4>Password</h4>
-        <input type="password" id="password" name="user_password" placeholder="Wachtwoord" required>
-        <br>
-        <br>
-        <!--BUTTONS-->
-        <button type="submit" class="headerbutton">Verzenden</button>
-        <button href="inloggen.php" class="headerbutton">Ga naar inloggen</button>
-    </form>
+
+    <main>
+        <div id="registrationContainer">
+            <form method="POST" action="registreren.php" id="form_positioning">
+                <h4>Gebruikersnaam</h4>
+                <input type="username" id="username" name="username" placeholder="Gebruikersnaam" required>
+                <h4>E-mail</h4>
+                <input type="email" id="email" name="email" placeholder="Email adres" required>
+                <h4>Password</h4>
+                <input type="password" id="password" name="user_password" placeholder="Wachtwoord" required>
+                <!--BUTTONS-->
+                <div id="buttons">
+                    <button type="submit" class="headerbutton">Verzenden</button>
+                    <a href="../login" class="headerbutton">Ga naar inloggen</a>
+                </div>
+            </form>
+        </div>
+    </main>
     
 </body>
 </html>

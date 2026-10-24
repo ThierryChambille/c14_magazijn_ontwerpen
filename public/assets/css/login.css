@@ -9,14 +9,20 @@
     --vista-orange-hover: #9b3521;
 
     --yellow: #FFFF33;
-
-    --border_radius: 8px;
 }
 
 /* LOGIN */
 body {
-    height: 100vh;
     overflow: hidden;
+    min-height: 100vh;
+
+    background-color: var(--vista-green);
+}
+
+main{
+    min-height: calc(100vh - 10rem);
+    display: flex;
+    align-items: center;
 }
 
 .login_container {
@@ -24,18 +30,56 @@ body {
     width: 300px;
     height: 200px;
 
-    background-color:var(--vista-green);
-    border-radius: var(--border_radius);
+    background-color:var(--vista-orange);
+    border-radius: 8px;
 
+    flex-direction: column;
     text-align: center;
     justify-content: center;
-    align-items: center;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 10%;
-    padding: 10px;
+    padding: 2rem;
+}
+
+.loginItems{
+    margin: 1vh;
 }
 
 .login_textcolor{
     color: white;
+}
+
+#login{
+    margin: 1rem;
+}
+
+#loginButton{
+    padding: 1rem;
+    width: 50%;
+
+    background-color: var(--vista-green);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    
+    cursor: pointer;
+    transition: .3s;
+}
+
+#loginButton:hover{
+    background-color: var(--vista-green-hover);
+}
+
+.loginInputs{
+    padding: 1vh;
+    background-color: var(--vista-green);
+
+    border: none;
+    border-radius: 4px;
+
+    caret-color: var(--white);
+}
+
+.loginInputs:focus{
+    outline: none;
 }
