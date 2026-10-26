@@ -1,5 +1,5 @@
 <!-- Example:
-    Here's a connection QR frame, for exaple to put the QR into.
+    Here's a connection QR frame, for example to put the QR into.
     The QR gets echo-ed into this div since the php module is inside of it. that way you can decide
     and manipulate where the QR goes.
 
@@ -15,7 +15,7 @@
 <?php include __DIR__ . "/includes/get_IP_ADDRESS.php" ?>
 <div id="connectionQRframe">
     <?php
-        $qr_data = "http://" . $IP_ADDRESS . ":8888" . $_SERVER["PHP_SELF"];
+        $qr_data = "http://" . $IP_ADDRESS . ":80" . $_SERVER["PHP_SELF"];
         $qr_color = [0, 0, 0];
         include __DIR__ . "/includes/qrImage.php";
     ?>
