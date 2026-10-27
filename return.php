@@ -80,10 +80,17 @@
                     </option>
                 <?php endforeach; ?>
             </select>    
-                <!-- OPTION FOR DESCRIPTION OF ITEM RETURN-->
             <p>Retour datum</p> 
             <input type="datetime-local" id="return" name="datetime_return" required>
-            <input type="text" id="return_condition" name="return_condition" placeholder="Retour conditie">
+            <label for="return_condition">Kies de retour status:</label>
+            <select name="return_condition" id="return_condition" required>
+                <option value="">--Please choose an option--</option>
+                <option value="goed">goed</option>
+                <option value="matig">matig</option>
+                <option value="slecht">slecht</option>
+                <option value="beschadigd">beschadigd</option>
+                </select>
+            <!-- <input type="text" id="return_condition" name="return_condition" placeholder="Retour conditie"> -->
             <button type="submit" style="margin: 20px;" id="VerzendBtn">Verzenden</button>
         </div>
     </form>
