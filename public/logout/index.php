@@ -1,3 +1,8 @@
+<?php
+session_start();
+$_SESSION = [];
+session_destroy();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,10 +23,6 @@
     <main>
         
         <?php
-
-            session_start();
-            session_destroy();
-
             echo '<div id="box">
                     <p id="text">Je bent uitgelogd!</p>
                     <a href="../uitlenen/index.php" id="startpageBtn">Ga naar de start pagina.</a>

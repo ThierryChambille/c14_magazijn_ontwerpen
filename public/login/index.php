@@ -31,9 +31,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($user && password_verify($password, $user["user_password"])) {
 
             // 5) Login is gelukt -> zet sessievariabelen
+            session_regenerate_id(true);
             $_SESSION["logged_in"] = true;
             $_SESSION["user_id"] = $user["id"];               
             $_SESSION["email"] = $user["email"];
+            $_SESSION["login_success"] = "Je bent succesvol ingelogd.";
 
             // Redirect to the protected page
             header("Location: ../uitlenen/index.php");
@@ -60,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <main>
         <div class="login_container">
             <h1 id="login" class="login_textcolor loginItems">Login</h1>
-                <form action="login.php" method="POST">
+                <form action="" method="POST">
                     <h4 for="user_username" class="login_textcolor">Username:</h4>
                     <input type="text" id="user_username" class="loginInputs loginItems" name="username" required>
                     <h4 for="user_password" class="login_textcolor">Password:</h4>
