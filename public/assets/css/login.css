@@ -12,7 +12,7 @@
 }
 
 /* LOGIN */
-body {
+body{
     overflow: hidden;
     min-height: 100vh;
 
@@ -28,7 +28,6 @@ main{
 .login_container {
     display: flex;
     width: 300px;
-    height: 200px;
 
     background-color:var(--vista-orange);
     border-radius: 8px;
@@ -42,7 +41,7 @@ main{
 }
 
 .loginItems{
-    margin: 1vh;
+    margin-bottom: 1vh;
 }
 
 .login_textcolor{
@@ -55,6 +54,7 @@ main{
 
 #loginButton{
     padding: 1rem;
+    margin: 1vh;
     width: 50%;
 
     background-color: var(--vista-green);

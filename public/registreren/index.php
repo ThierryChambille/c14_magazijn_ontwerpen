@@ -1,5 +1,4 @@
 <?php
-    include "../../includes/header.php";
     require "../../db.php";
 
 // =======================================
@@ -55,20 +54,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ?>
 </head>
 <body>
+    <?php
+        include "../../includes/header.php";
+    ?>
 
     <main>
         <div id="registrationContainer">
-            <form method="POST" action="registreren.php" id="form_positioning">
+            <form method="POST" action="../registreren" id="form_positioning">
+                <h1 id="title">Registreren</h1>
                 <h4>Gebruikersnaam</h4>
-                <input type="username" id="username" name="username" placeholder="Gebruikersnaam" required>
+                <input type="username" id="username" class="inputs" name="username" placeholder="Gebruikersnaam" required>
                 <h4>E-mail</h4>
-                <input type="email" id="email" name="email" placeholder="Email adres" required>
+                <input type="email" id="email" class="inputs" name="email" placeholder="Email adres" required>
                 <h4>Password</h4>
-                <input type="password" id="password" name="user_password" placeholder="Wachtwoord" required>
+                <input type="password" id="password" class="inputs" name="user_password" placeholder="Wachtwoord" required>
                 <!--BUTTONS-->
                 <div id="buttons">
-                    <button type="submit" class="headerbutton">Verzenden</button>
-                    <a href="../login" class="headerbutton">Ga naar inloggen</a>
+                    <button type="submit" id="submit" class="headerbuttons">Verzenden</button>
+                    <a href="../login" id="inloggenPage" class="headerbuttons">Ga naar inloggen</a>
                 </div>
             </form>
         </div>

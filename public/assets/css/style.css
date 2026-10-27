@@ -9,8 +9,6 @@
     --vista-orange-hover: #9b3521;
 
     --yellow: #FFFF33;
-
-    --border_radius: 8px;
 }
 
 *{
@@ -20,6 +18,15 @@
 
 body{
     overflow-x: hidden;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: white !important;
+  caret-color: white !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--vista-green) inset !important;
 }
 
 header{
@@ -37,7 +44,7 @@ header{
 .headerItems{
     cursor: pointer;
     transition: .5s;
-    border-radius: var(--border_radius);
+    border-radius: 8px;
 }
 
 header nav{
@@ -119,7 +126,7 @@ header > div:last-child {
     color: var(--white);
     font-weight: bold;
 
-    padding: 1rem;
+    padding: 1.1rem;
     border-radius: 8px;
     border: none;
 
@@ -130,4 +137,11 @@ header > div:last-child {
 #userDropdown:hover .dropbtn,
 #userDropdown:focus-within .dropbtn {
     background-color: var(--vista-orange);
+}
+
+@media screen and (max-width: 640px){
+    nav,
+    #userDropdown{
+        display: none;
+    }
 }

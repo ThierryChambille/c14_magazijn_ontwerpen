@@ -61,9 +61,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="login_container">
             <h1 id="login" class="login_textcolor loginItems">Login</h1>
                 <form action="login.php" method="POST">
-                    <label for="user_username" class="login_textcolor loginItems">Username:</label>
+                    <h4 for="user_username" class="login_textcolor">Username:</h4>
                     <input type="text" id="user_username" class="loginInputs loginItems" name="username" required>
-                    <label for="user_password" class="login_textcolor loginItems">Password:</label>
+                    <h4 for="user_password" class="login_textcolor">Password:</h4>
                     <input type="password" id="user_password" class="loginInputs loginItems" name="user_password" required>
                     <input type="submit" id="loginButton" class="loginItems" value="login">
                     <?php if ($error !== ""): ?>

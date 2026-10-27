@@ -1,0 +1,58 @@
+:root{
+    --black: #000000;
+    --white: #ffffff;
+
+    --vista-green: #004752;
+    --vista-green-hover: #00333b;
+
+    --vista-orange: #EC644A;
+    --vista-orange-hover: #9b3521;
+
+    --yellow: #FFFF33;
+}
+
+body{
+    overflow: hidden;
+
+    background-color: var(--vista-green);
+}
+
+main{
+    height: calc(100vh - 10rem);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#box{
+    background-color: var(--vista-orange);
+    padding: 4rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#text{
+    font-size: 3rem;
+    color: var(--white);
+}
+
+#startpageBtn{
+    background-color: var(--vista-green);
+    color: var(--white);
+
+    text-decoration: none;
+    margin: 2rem;
+    padding: 1rem;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+#startpageBtn:hover{
+    background-color: var(--vista-green-hover);
+}
