@@ -3,10 +3,10 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
     session_start();
-    if (empty($_SESSION['logged_in'])) {
-        header('Location: public/login/login.php');
-        exit;
-    }
+    // if (empty($_SESSION['logged_in'])) {
+    //     header('Location: public/login/login.php');
+    //     exit;
+    // }
     // include "../Includes/header.php";
     require "db.php";222222
 
