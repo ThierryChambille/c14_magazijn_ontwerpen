@@ -1,7 +1,23 @@
 <?php
-    require "db.php";
+    require "../db.php";
 
-    $sql = "SELECT id, item_name, item_group, `location`, `description`, original_condition_photo FROM item_id";
+$stmt = $pdo->query(    
+        "SELECT i.id, i.item_name, i.description, i.item_group, i.location, h.student_id, h.datetime_loan, h.datetime_returnby,
+    CASE
+        WHEN latest.latest_id IS NULL OR h.datetime_return IS NOT NULL 
+        THEN 'Beschikbaar' 
+        ELSE 'Geleend' 
+        END AS loan_status
+FROM item_id as i
+LEFT JOIN (
+        SELECT item_id, MAX(id) AS latest_id
+        FROM history
+        GROUP BY item_id
+    ) AS latest ON latest.item_id = i.id
+    LEFT JOIN history AS h ON h.id = latest.latest_id
+    ORDER BY i.id
+");
+    
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     $records = $stmt->fetchAll();
@@ -23,31 +39,36 @@
     <table>
         <thead>
             <tr>
-                <th>Image(verander voor image)</th>
+                <th>Image</th>
                 <th>Item</th>
                 <th>Groep</th>
                 <th>Locatie</th>
                 <th>Beschrijving</th>
+                <th>Geleend aan</th>
+                <th>Datum Uitlening</th>
+                <th>Datum Retour Limiet</th>
             </tr>
         </thead>
 
         <tbody>
             <?php foreach ($records as $row): ?>
                 <tr>
-                    <!-- <td><?= htmlspecialchars($row['original_condition_photo']) ?></td> -->
                     <td><?= htmlspecialchars($row['id']) ?></td>
                     <td><?= htmlspecialchars($row['item_name']) ?></td>
                     <td><?= htmlspecialchars($row['item_group']) ?></td>
                     <td><?= htmlspecialchars($row['location']) ?></td>
                     <td><?= htmlspecialchars($row['description']) ?></td>
+                   <td><?= htmlspecialchars($row['student_id'] ?? 'nvt', ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($row['datetime_loan'] ?? 'nvt', ENT_QUOTES, 'UTF-8') ?></td>
+                  <td><?= htmlspecialchars($row['datetime_returnby'] ?? 'nvt', ENT_QUOTES, 'UTF-8') ?></td>                     
                     
                     <td>
                         <div class="action-links">
-                            <a href="edits.php?id=<?= $row['id'] ?>"
+                            <a href="../edits.php?id=<?= $row['id'] ?>"
                             id="action-links-edit">Edit
                             </a>
                             
-                            <a href="delete.php?id=<?= $row['id'] ?>"
+                            <a href="../delete.php?id=<?= $row['id'] ?>"
                                 id="action-links-delete"
                                 onclick="return confirm('Weet je zeker dat je dit record wilt verwijderen?');">
                                 Delete

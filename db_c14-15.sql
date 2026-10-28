@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Oct 12, 2026 at 11:37 AM
+-- Generation Time: Oct 27, 2026 at 10:03 AM
 -- Server version: 5.7.24
 -- PHP Version: 8.3.1
 
@@ -108,6 +108,49 @@ INSERT INTO `item_id` (`id`, `item_name`, `item_group`, `loan_status`, `location
 (4, 'Test: 11:01', NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (5, 'test lenen 5', NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tb_login`
+--
+
+CREATE TABLE `tb_login` (
+  `id` int(250) NOT NULL,
+  `username` varchar(250) NOT NULL,
+  `user_password` varchar(250) NOT NULL,
+  `email` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `tb_login`
+--
+
+INSERT INTO `tb_login` (`id`, `username`, `user_password`, `email`) VALUES
+(1, 'Bart2280', '#Admin1234#', 'bartweijenberg@vistacollege.nl'),
+(2, 'Student', '#Student1234#', '515610@vistacollege.nl');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tb_users`
+--
+
+CREATE TABLE `tb_users` (
+  `id` int(250) NOT NULL,
+  `username` varchar(250) NOT NULL,
+  `user_password` varchar(250) NOT NULL,
+  `email` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `tb_users`
+--
+
+INSERT INTO `tb_users` (`id`, `username`, `user_password`, `email`) VALUES
+(1, 'test1', '$2y$10$Dq5oAYa3GER.6STRXFuMD.bGybEz2HzXnT7DjU5iOkzcQL0y6WWLO', '515610@vistacollege.nl'),
+(2, 'Koopmans', '$2y$10$jJ7Z4.G1afFr4L2etelPk.9GiG6WB2Nt7gQNGJ5g3TSfbUAtbwwGi', 'poep@poep.com'),
+(3, 'Sjaak', '$2y$10$ZKIvgQUYW683rnTSkKX72eGaAoaSI51hVxebiGwM3wnjwmq2DGVWi', 'sjaak@gmail.com');
+
 --
 -- Indexes for dumped tables
 --
@@ -143,6 +186,22 @@ ALTER TABLE `item_id`
   ADD KEY `id` (`id`);
 
 --
+-- Indexes for table `tb_login`
+--
+ALTER TABLE `tb_login`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`),
+  ADD UNIQUE KEY `user_password` (`user_password`);
+
+--
+-- Indexes for table `tb_users`
+--
+ALTER TABLE `tb_users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`),
+  ADD UNIQUE KEY `user_password` (`user_password`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -169,6 +228,18 @@ ALTER TABLE `history`
 --
 ALTER TABLE `item_id`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `tb_login`
+--
+ALTER TABLE `tb_login`
+  MODIFY `id` int(250) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `tb_users`
+--
+ALTER TABLE `tb_users`
+  MODIFY `id` int(250) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Constraints for dumped tables

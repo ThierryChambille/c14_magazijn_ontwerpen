@@ -6,6 +6,15 @@ main{
     gap: 1rem;
 }
 
+.loginSuccess{
+    grid-column: 1 / -1;
+    background-color: var(--vista-green);
+    color: var(--white);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
 .loanBox{
     background-color: var(--vista-green);
     height: 20rem;

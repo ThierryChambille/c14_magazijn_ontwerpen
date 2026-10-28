@@ -3,17 +3,12 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
     session_start();
-    if (empty($_SESSION['logged_in'])) {
-        header('Location: public/login/login.php');
-        exit;
-    }
+    // if (empty($_SESSION['logged_in'])) {
+    //     header('Location: public/login/login.php');
+    //     exit;
+    // }
     // include "../Includes/header.php";
-    require "db.php";
-    ini_set('display_errors', 1);
-    ini_set('display_startup_errors', 1);
-    error_reporting(E_ALL);
-        // include "../Includes/header.php";
-        require "db.php";
+    require "db.php";222222
 
 
     $stmt2 = $pdo->prepare(
@@ -83,7 +78,6 @@ error_reporting(E_ALL);
 <?php include "includes/header.php"; ?>
 <body>
     
-<body>
 
     <br><br><br><br>
         <h2 style="left: 30px; margin-left: 80px;"> Item lenen </h2>
