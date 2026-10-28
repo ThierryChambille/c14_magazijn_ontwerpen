@@ -63,6 +63,8 @@ unset($_SESSION["login_success"]);
         </div>
 
     </main>
+
+    <script src="../assets/javascript/script.js"></script>
     
 </body>
 </html>

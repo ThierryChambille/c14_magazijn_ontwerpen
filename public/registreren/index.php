@@ -84,5 +84,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </main>
     
+    <script src="../assets/javascript/script.js"></script>
 </body>
 </html>

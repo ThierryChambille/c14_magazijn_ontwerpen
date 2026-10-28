@@ -38,5 +38,7 @@ session_destroy();
         } 
     </script>
 
+    <script src="../assets/javascript/script.js"></script>
+
 </body>
 </html>
