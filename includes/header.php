@@ -15,7 +15,6 @@
     </nav>
 
     <div id="userDropdown">
-        <button class="dropbtn">Gebruikers</button>
         <button class="dropbtn"><?php echo !empty($_SESSION["logged_in"]) ? "Account" : "Gebruikers"; ?></button>
             <div class="dropdown-content">
                 <?php if (!empty($_SESSION["logged_in"])): ?>
@@ -25,13 +24,5 @@
                     <a href="../login">Inloggen</a>
                 <?php endif; ?>
             </div>
-    </div>
-</header>
-
-        <div class="dropdown-content">
-            <a href="../registreren">Registratie</a>
-            <a href="../login">Inloggen</a>
-            <a href="../logout">Uitloggen</a>
-        </div>
     </div>
 </header>
