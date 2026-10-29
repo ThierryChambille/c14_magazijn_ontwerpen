@@ -25,6 +25,10 @@ main{
     align-items: center;
 }
 
+input{
+    color: var(--white);
+}
+
 .login_container {
     display: flex;
     width: 300px;
