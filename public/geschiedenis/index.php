@@ -1,5 +1,11 @@
 <?php
   include "../../includes/db.php";
+session_start();
+
+if (!isset($_SESSION["id"])) {
+    header("Location: ../login/index.php");
+    exit;
+}
 
   $perPage = 25;
   $page = max(1, (int) ($_GET['page'] ?? 1));
