@@ -1,5 +1,5 @@
 <?php
-    require "db.php";
+    require "includes/db.php";
 
     $sql = "SELECT id, `group`, special_notes FROM groups";
     $stmt = $pdo->prepare($sql);
@@ -12,8 +12,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Groepen</title>
+    <?php
+        include_once "includes/head.php";
+    ?>
 </head>
 <body>
+    <?php
+        include_once "includes/header.php";
+    ?>
 
     <h2>Groepen overzicht</h2>
 

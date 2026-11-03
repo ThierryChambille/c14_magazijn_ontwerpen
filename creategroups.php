@@ -1,5 +1,5 @@
 <?php
-    require "db.php";
+    require "includes/db.php";
     // =======================================
     // FORM VERWERKING (STUREN NAAR DATABASE)
     // =======================================

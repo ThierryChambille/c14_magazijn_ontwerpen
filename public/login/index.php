@@ -4,7 +4,7 @@
 // Als de login klopt -> doorsturen naar dashboard.php
 
 session_start();          // Nodig om later in te loggen via session
-require_once "../../db.php";    // PDO verbinding
+require_once "../../includes/db.php";    // PDO verbinding
 
 $error = "";
 

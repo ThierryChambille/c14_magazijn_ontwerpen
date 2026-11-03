@@ -1,5 +1,6 @@
 <?php
-    require "../db.php";
+
+    require "../includes/db.php";
 
 $stmt = $pdo->query(    
         "SELECT i.id, i.item_name, i.description, i.item_group, i.location, h.student_id, h.datetime_loan, h.datetime_returnby,

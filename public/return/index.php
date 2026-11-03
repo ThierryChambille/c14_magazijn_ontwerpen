@@ -3,7 +3,7 @@
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
         // include "../Includes/header.php";
-        require "db.php";
+        require "../../includes/db.php";
 
 
     $stmt2 = $pdo->prepare(
@@ -47,7 +47,7 @@
         
             $pdo->commit();
             $melding = "Lening teruggebracht!";
-            header('Location: return.php');
+            header('Location: index.php');
         // echo "test 3";
         } catch(Exception $e) {
             $pdo->RollBack();
@@ -66,33 +66,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terugbrengen</title>
+    <link rel="stylesheet" href="../assets/css/return.css">
+    <?php
+        include_once "../../includes/head.php";
+    ?>
 </head>
+<body>
+    <?php
+        include_once "../../includes/header.php";
+    ?>
 
-    <br><br><br><br>
-        <h2 style="left: 30px; margin-left: 80px;">Item terugbrengen</h2>
+    <main>
+        <h2 id="title">Item terugbrengen</h2>
 
-    <form method="POST" action="return.php">
-        <div>
-            <select name="id" id="select_style">
+        <form id="form" method="POST" action="index.php">
+            <!-- Hier zat een div, die waarschijnlijk nul waarde had.
+                 Mocht het nodig zijn is deze comment als reminder. 
+            -->
+            <p>Studentnummer:</p>
+            <select class="inputs" name="id" id="select_style">
                 <?php foreach ($skillArray as $skillCounter): ?>
                     <option value="<?php echo $skillCounter['id']; ?>">
                         <?php echo 'Item: ' . $skillCounter['item_name'] . ' - studentnummer: ' . $skillCounter['student_id']; ?>
                     </option>
                 <?php endforeach; ?>
             </select>    
-            <p>Retour datum</p> 
-            <input type="datetime-local" id="return" name="datetime_return" required>
+            <p>Retour datum:</p> 
+            <input class="inputs" type="datetime-local" id="return" name="datetime_return" required>
             <label for="return_condition">Kies de retour status:</label>
-            <select name="return_condition" id="return_condition" required>
-                <option value="">--Please choose an option--</option>
+            <select class="inputs" name="return_condition" id="return_condition" required>
+                <option value="">--Kies een optie--</option>
                 <option value="goed">goed</option>
                 <option value="matig">matig</option>
                 <option value="slecht">slecht</option>
                 <option value="beschadigd">beschadigd</option>
                 </select>
             <!-- <input type="text" id="return_condition" name="return_condition" placeholder="Retour conditie"> -->
-            <button type="submit" style="margin: 20px;" id="VerzendBtn">Verzenden</button>
-        </div>
-    </form>
+            <button type="submit" id="VerzendBtn">Verzenden</button>
+        </form>
+    </main>
+
+    <script src="../assets/javascript/script.js"></script>
 </body>
 </html>

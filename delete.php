@@ -1,5 +1,5 @@
 <?php
-require "db.php";
+require "includes/db.php";
 $id = $_GET['id'] ?? null;
 if (!$id) die("Geen ID opgegeven");
 

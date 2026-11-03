@@ -1,0 +1,222 @@
+body{
+    overflow: hidden;
+
+    color: var(--white);
+    background-color: var(--vista-green);
+}
+
+main{
+    height: calc(100vh - 111px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#pageBack{
+    display: inline-flex;
+    align-self: flex-start;
+
+    position: absolute;
+    top: 7rem;
+    margin: 1rem;
+
+    padding: 1rem;
+
+    color: var(--white);
+    background-color: var(--vista-orange);
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+#pageBack:hover{
+    background-color: var(--vista-orange-hover);
+}
+
+#title{
+    position: absolute;
+    top: 8rem;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    align-items: center;
+}
+
+#textAndInputs{
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--vista-orange);
+    border-radius: 8px;
+
+    padding: 2rem;
+
+    flex-wrap: wrap;
+}
+
+#itemName{
+    display: flex;
+    align-self: center;
+    margin-bottom: 2rem;
+}
+
+#groupName{
+    display: flex;
+    align-self: center;
+    margin-bottom: 1rem;
+}
+
+#form {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+}
+
+#studentInfo{
+    display: inline-flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 30%;
+}
+
+#studentid{
+    background-color: var(--vista-green);
+    color: var(--white);
+
+    padding: 1vh;
+    border: none;
+    border-radius: 4px;
+
+    text-align: center;
+}
+
+#studentid:focus{
+    outline: none;
+}
+
+#studentid::-webkit-inner-spin-button,
+#studentid::-webkit-outer-spin-button{
+    display: none;
+}
+
+#retunInfo{
+    display: inline-flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#returnby{
+    background-color: var(--vista-green);
+    color: var(--white);
+
+    border-radius: 4px;
+
+    padding: 1vh;
+    border: none;
+
+    cursor: pointer;
+}
+
+#returnby:focus{
+    outline: none;
+}
+
+#returnby::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+#button{
+    background-color: var(--vista-green);
+    color: var(--white);
+
+    border: none;
+    border-radius: 4px;
+
+    margin-top: 1vh;
+    padding: 1rem;
+
+    width: 100%;
+
+    cursor: pointer;
+    transition: .3s
+}
+
+#button:hover{
+    background-color: var(--vista-green-hover);
+}
+
+.container {
+    width: min(100% - 2rem, 60rem);
+    margin: 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+#imageItems {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    margin: 0 auto;
+}
+
+#textAndInputs,
+#form,
+#studentInfo,
+#retunInfo {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#studentid,
+#returnby {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    main {
+        height: auto;
+        min-height: calc(100vh - 111px);
+        padding: 2rem 1rem;
+        box-sizing: border-box;
+    }
+
+    #title {
+        position: static;
+        margin: 3rem 0;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    #imageItems {
+        max-width: 12rem;
+    }
+
+    #textAndInputs {
+        padding: 1rem;
+    }
+
+    #button {
+        width: 100%;
+    }
+}
