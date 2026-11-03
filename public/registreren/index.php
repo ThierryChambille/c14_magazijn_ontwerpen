@@ -1,6 +1,6 @@
 <?php
     session_start();
-    require "../../db.php";
+    require "../../includes/db.php";
 
 // =======================================
 // FORM VERWERKING (STUREN NAAR DATABASE)
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <form method="POST" action="" id="form_positioning">
                 <h1 id="title">Registreren</h1>
                 <?php if ($melding !== ""): ?>
-                    <p role="<?php echo $meldingType; ?>"><?php echo htmlspecialchars($melding, ENT_QUOTES, 'UTF-8'); ?></p>
+                    <p id="melding" role="<?php echo $meldingType; ?>"><?php echo htmlspecialchars($melding, ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php endif; ?>
                 <h4>Gebruikersnaam</h4>
                 <input type="text" id="username" class="inputs" name="username" placeholder="Gebruikersnaam" value="<?php echo htmlspecialchars($_POST['username'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>

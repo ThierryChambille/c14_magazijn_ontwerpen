@@ -1,7 +1,12 @@
+body{
+    background-color: var(--vista-green);
+}
+
 main{
     display: grid;
     grid-template-columns: repeat(auto-fit, 20rem);
     justify-content: space-evenly;
+
     margin: 1rem;
     gap: 1rem;
 }
@@ -16,10 +21,12 @@ main{
 }
 
 .loanBox{
-    background-color: var(--vista-green);
-    height: 20rem;
-    width: 20rem;
+    background-color: var(--vista-orange);
+    height: auto;
+    width: auto;
     border-radius: 8px;
+
+    padding: 1vh;
 
     display: flex;
     justify-content: center;
@@ -31,11 +38,19 @@ main{
 }
 
 .loanBox:hover{
-    background-color: var(--vista-green-hover);
+    background-color: var(--vista-orange-hover);
+}
+
+.loanBox.loaned{
+    cursor: not-allowed;
 }
 
 .loanImage{
-    height: 15rem;
+    width: 15rem;
+    height: auto;
+
+    display: flex;
+    align-self: center;
 }
 
 .loanName{

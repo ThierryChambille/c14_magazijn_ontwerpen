@@ -11,6 +11,7 @@
 
     <nav id="navigation">
         <a href="../uitlenen" class="headerItems headerText" id="rentPage">Uitlenen</a>
+        <a href="../return" class="headerItems headerText" id="returnPage">Retour</a>
         <a href="../geschiedenis" class="headerItems headerText" id="historyPage">Geschiedenis</a>
     </nav>
 

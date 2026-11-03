@@ -84,3 +84,7 @@ main{
 .headerbuttons:hover {
     background-color: var(--vista-green-hover);
 }
+
+#melding{
+    color: var(--yellow);
+}

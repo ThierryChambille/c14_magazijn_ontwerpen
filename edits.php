@@ -1,5 +1,5 @@
 <?php
-    require "db.php";
+    require "includes/db.php";
 
     $id = $_GET['id'] ?? null;
     if (!$id) die("<br>&#10060; Geen ID opgegeven");
@@ -25,7 +25,7 @@
             ':id' => $id
         ]);
 
-        header("Location: storage.php");
+        header("Location: CURRENT/overview.php");
         exit;
     }
 
