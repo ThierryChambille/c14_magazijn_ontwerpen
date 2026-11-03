@@ -5,7 +5,6 @@
 
 session_start();          // Nodig om later in te loggen via session
 require_once "../../includes/db.php";    // PDO verbinding
-
 $error = "";
 
 // Als er op de knop "Inloggen" is gedrukt, komt er een POST-request binnen
@@ -38,6 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["login_success"] = "Je bent succesvol ingelogd.";
 
             // Redirect to the protected page
+            $_SESSION["id"] = $user["id"]; // ID from the matching database row
             header("Location: ../uitlenen/index.php");
             exit;
 

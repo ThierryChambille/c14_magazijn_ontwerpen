@@ -1,13 +1,16 @@
 <?php
 session_start();
-
+if (isset($_SESSION["login_success"])) {
+    $message = $_SESSION["login_success"];
+    unset($_SESSION["login_success"]); // Show it only once
+}
 $loginSuccess = $_SESSION["login_success"] ?? "";
 unset($_SESSION["login_success"]);
 
 require "../../includes/db.php";
 
-$stmt = $pdo->query("
-    SELECT
+$stmt = $pdo->query(
+    "SELECT
         i.id,
         i.item_name,
         i.description,
@@ -46,6 +49,13 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <?= htmlspecialchars($loginSuccess, ENT_QUOTES, "UTF-8") ?>
             </p>
         <?php endif; ?>
+
+            <?php if (isset($message)): ?>
+    <script>
+        alert(<?= json_encode($message) ?>);
+    </script>
+<?php endif; ?>
+
 
         <?php if (empty($items)): ?>
             <p>Er zijn nog geen items geregistreerd.</p>
@@ -97,6 +107,8 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         <?php endif; ?>
     </main>
+
+
 
     <script src="../assets/javascript/script.js"></script>
 </body>
