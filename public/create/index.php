@@ -1,6 +1,6 @@
 <?php
 
-    require "includes/db.php";
+    require "../../includes/db.php";
     // =======================================
     // FORM VERWERKING (STUREN NAAR DATABASE)
     // =======================================
@@ -53,48 +53,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Items aanmaken</title>
+    <link rel="stylesheet" href="../assets/css/create.css">
+    <?php
+        include "../../includes/head.php";
+    ?>
 </head>
 <body>
+    <?php
+        include "../../includes/header.php";
+    ?>
 
-    <?php if (!empty($melding)) echo "<p>$melding</p>"; ?>
+    <main>
 
-    <div class ="form-container">
-        <div>
-            <h2>Invulformulier</h2>
-            <form method="POST" action="create.php">
-        
-                <div class="input-container">
-                    <input type="text" id="item_name" name="item_name" placeholder="Item naam" required>
-                </div><br>
-
-                <select name="item_group" id="item_group">
-                    <?php foreach ($groupArray as $groupCounter): ?>
-                        <option value="<?php echo $groupCounter['group']; ?>">
-                            <?php echo 'Groep: ' . $groupCounter['group']?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-
-                    <div class="input-container"><br>
-                        <input type="text" id="location" name="location" placeholder="Opslag locatie">
-                    </div><br>
-
+        <div class="form-container">
+                <h2 id="title">Creër een item</h2>
+                <form method="POST" action="../create">
+            
                     <div class="input-container">
-                        <input type="text" id="description" name="description" placeholder="Beschrijving" required>
+                        <input class="inputs" type="text" id="item_name" name="item_name" placeholder="Item naam" required>
                     </div><br>
 
-                    <div class="input-container">
-                        <input type="text" id="original_condition" name="original_condition" placeholder="Orginele staat" required>
-                    </div><br>
+                    <select name="item_group" id="item_group">
+                        <?php foreach ($groupArray as $groupCounter): ?>
+                            <option value="<?php echo $groupCounter['group']; ?>">
+                                <?php echo 'Groep: ' . $groupCounter['group']?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
 
-                    <div class="input-container">
-                        <input type="text" id="original_condition_photo" name="original_condition_photo" placeholder="Upload een foto" >
-                    </div><br>
+                        <div class="input-container"><br>
+                            <input class="inputs" type="text" id="location" name="location" placeholder="Opslag locatie">
+                        </div><br>
 
-                <button type="submit" id="VerzendBtn">Verzenden</button>
-            </form>
+                        <div class="input-container">
+                            <input class="inputs" type="text" id="description" name="description" placeholder="Beschrijving" required>
+                        </div><br>
+
+                        <div class="input-container">
+                            <input class="inputs" type="text" id="original_condition" name="original_condition" placeholder="Orginele staat" required>
+                        </div><br>
+
+                        <div class="input-container">
+                            <input class="inputs" type="text" id="original_condition_photo" name="original_condition_photo" placeholder="Upload een foto" >
+                        </div><br>
+
+                    <button type="submit" id="VerzendBtn">Verzenden</button>
+
+                    <?php if (!empty($melding)) echo "<p>$melding</p>"; ?>
+                </form>
         </div>
-    </div>
+
+    </main>
 
 </body>
 </html>

@@ -29,6 +29,11 @@ th, td{
 th{
     background-color: var(--vista-orange-hover);
     cursor: pointer;
+    transition: .3s;
+}
+
+th:hover{
+    background-color: var(--vista-darker-orange-hover);
 }
 
 #pagination{

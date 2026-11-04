@@ -65,7 +65,7 @@ LEFT JOIN (
                     
                     <td>
                         <div class="action-links">
-                            <a href="../edits.php?id=<?= $row['id'] ?>"
+                            <a href="public/edit?id=<?= $row['id'] ?>"
                             id="action-links-edit">Edit
                             </a>
                             
