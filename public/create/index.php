@@ -69,9 +69,6 @@
         include "../../includes/header.php";
     ?>
 
-<<<<<<< HEAD:public/create/index.php
-    <main>
-=======
     <?php if (!empty($melding)) echo "<p>$melding</p>"; ?>
 
     <div class ="form-container">
@@ -103,7 +100,6 @@
                     <div class="input-container"><br>
                         <input type="text" id="location" name="location" placeholder="Opslag locatie">
                     </div><br>
->>>>>>> 8d904c5cd818766b41e5e5bb95bb305880fc6661:create.php
 
         <div class="form-container">
                 <h2 id="title">Creër een item</h2>
