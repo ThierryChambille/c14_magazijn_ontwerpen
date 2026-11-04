@@ -1,5 +1,5 @@
 <?php
-    require "includes/db.php";
+    require "../../includes/db.php";
     // =======================================
     // FORM VERWERKING (STUREN NAAR DATABASE)
     // =======================================
@@ -42,28 +42,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Items aanmaken</title>
+    <link rel="stylesheet" href="../assets/css/creategroups.css">
+    <?php
+        include "../../includes/head.php";
+    ?>
 </head>
 <body>
+    <?php
+        include "../../includes/header.php";
+    ?>
 
-    <?php if (!empty($melding)) echo "<p>$melding</p>"; ?>
+    <main>
 
-    <div class ="form-container">
-        <div>
-            <h2>Invulformulier</h2>
+        <div class ="form-container">
+            <h2 id="title">Creër een groep</h2>
 
-            <form method="POST" action="creategroups.php">
+            <form method="POST" action="../creategroups">
                 
                 <div class="input-container">
-                    <input type="text" id="group" name="group" placeholder="Groep naam" required>
+                    <input class="inputs" type="text" id="group" name="group" placeholder="Groep naam" required>
                 </div><br>
 
                 <div class="input-container">
-                    <input type="text" id="special_notes" name="special_notes" placeholder="Notities" required>
+                    <input class="inputs" type="text" id="special_notes" name="special_notes" placeholder="Notities" required>
                 </div><br>
 
                 <button type="submit" id="VerzendBtn">Verzenden</button>
             </form>
         </div>
-    </div>
+
+        <?php if (!empty($melding)) echo "<p>$melding</p>"; ?>
+
+    </main>
 </body>
 </html>

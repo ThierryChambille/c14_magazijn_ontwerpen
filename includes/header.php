@@ -12,7 +12,18 @@
     <nav id="navigation">
         <a href="../uitlenen" class="headerItems headerText" id="rentPage">Uitlenen</a>
         <a href="../return" class="headerItems headerText" id="returnPage">Retour</a>
-        <a href="../geschiedenis" class="headerItems headerText" id="historyPage">Geschiedenis</a>
+        <a href="../overview" class="headerItems headerText" id="historyPage">Overzicht</a>
+
+        <div id="dashboardDropdown">
+            <button id="dashboardName" type="button">Dashboard</button>
+
+            <div id="dashboardDropdownContent">
+                <a href="../geschiedenis">Geschiedenis</a>
+                <a href="../create">Creër item</a>
+                <a href="../creategroups">Creër groep</a>
+                <a href="../grouplist">Groep lijst</a>
+            </div>
+        </div>
     </nav>
 
     <div id="userDropdown">

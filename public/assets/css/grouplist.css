@@ -1,0 +1,55 @@
+body{
+    background-color: var(--vista-green);
+    color: var(--white);
+}
+
+main{
+    height: calc(100vh - 112px);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+#content{
+    background-color: var(--vista-orange);
+
+    padding: 2rem;
+
+    border: none;
+    border-radius: 8px;
+}
+
+#title{
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+table{
+    border-collapse: collapse;
+    border: none;
+    background-color: var(--vista-orange);
+    margin-bottom: 2rem;
+}
+
+th, td{
+    border: 1px solid var(--vista-orange-hover);
+    padding: 1rem;
+}
+
+th{
+    background-color: var(--vista-orange-hover);
+}
+
+.links{
+    color: var(--white);
+
+    text-decoration: none;
+
+    transition: .3s;
+    cursor: pointer;
+}
+
+.links:hover{
+    color: var(--yellow);
+}
