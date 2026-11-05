@@ -69,41 +69,7 @@
         include "../../includes/header.php";
     ?>
 
-<<<<<<< HEAD:public/create/index.php
     <main>
-=======
-    <?php if (!empty($melding)) echo "<p>$melding</p>"; ?>
-
-    <div class ="form-container">
-        <div>
-            <h2>Invulformulier</h2>
-            <form method="POST" action="create.php">
-        
-                <div class="input-container">
-                    <input type="text" id="item_name" name="item_name" placeholder="Item naam" required>
-                </div><br>
-
-                 <select name="item_type_id" id="item_type_id" required>
-                    <?php foreach ($itemTypes as $type): ?>
-                        <option value="<?= (int) $type['id'] ?>">
-                            <?= htmlspecialchars($type['type_name'], ENT_QUOTES, 'UTF-8') ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-                <br><br>
-
-                <select name="item_group" id="item_group">
-                    <?php foreach ($groupArray as $groupCounter): ?>
-                        <option value="<?php echo $groupCounter['group']; ?>">
-                            <?php echo 'Groep: ' . $groupCounter['group']?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-
-                    <div class="input-container"><br>
-                        <input type="text" id="location" name="location" placeholder="Opslag locatie">
-                    </div><br>
->>>>>>> 8d904c5cd818766b41e5e5bb95bb305880fc6661:create.php
 
         <div class="form-container">
                 <h2 id="title">Creër een item</h2>
