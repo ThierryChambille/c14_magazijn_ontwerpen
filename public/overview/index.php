@@ -5,10 +5,10 @@ error_reporting(E_ALL);
     // include "../Includes/header.php";
     require "../../includes/db.php";
 
-if (!isset($_SESSION["id"])) {
-    header("Location: ../login/index.php");
-    exit;
-}
+// if (!isset($_SESSION["id"])) {
+//     header("Location: ../login/index.php");
+//     exit;
+// }
 
 
 

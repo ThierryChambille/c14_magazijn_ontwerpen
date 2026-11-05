@@ -19,7 +19,7 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $item_name = $_POST['item_name'] ?? '';
-        $item_image = $_POST['item_image'] ?? '';
+        // $item_image = $_POST['item_image'] ?? '';
         $item_group = $_POST['item_group'] ?? '';
         $location = $_POST['location'] ?? '';
         $description = $_POST['description'] ?? '';
@@ -29,13 +29,13 @@
         if ($item_name && $location && $description && $original_condition) {
 
             $sql = "
-                INSERT INTO item_id (item_name, item_group, item_image, location, description, original_condition, original_condition_photo)
-                VALUES (:item_name, :item_group, :item_image, :location, :description, :original_condition, :original_condition_photo)
+                INSERT INTO item_id (item_name, item_group,  location, description, original_condition, original_condition_photo)
+                VALUES (:item_name, :item_group, :location, :description, :original_condition, :original_condition_photo)
             ";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':item_name' => $item_name,
-                ':item_image' => $item_image,
+                // ':item_image' => $item_image,
                 ':item_group' => $item_group,
                 ':location' => $location,
                 ':description' => $description,
@@ -73,7 +73,7 @@
 
         <div class="form-container">
                 <h2 id="title">Creër een item</h2>
-                <form method="POST" action="../create">
+                <form method="POST" action="../create/index.php">
             
                     <div class="input-container">
                         <input class="inputs" type="text" id="item_name" name="item_name" placeholder="Item naam" required>
